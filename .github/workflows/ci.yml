@@ -77,6 +77,11 @@ jobs:
           docker cp "$cid:/app" ./app
           docker image inspect media-toolbox:ci > app/image-config.json
           docker history --no-trunc media-toolbox:ci > app/build-history.txt
+          # Docker Official Image python:3.12-slim-bookworm stores the same public
+          # Python release signing fingerprint in Env and history. Keep all other fields.
+          fingerprint=7169605F62C751356D054A26A821E680E5FA6305
+          sed -i -E "s/GPG_KEY=${fingerprint}([\"[:space:]]|$)/PYTHON_PUBLIC_FINGERPRINT\\1/g" \
+            app/image-config.json app/build-history.txt
           if ! ./gitleaks dir --redact --no-banner --report-path findings.json app; then
             jq -r '.[] | [.RuleID,.File,.StartLine,.StartColumn,.EndColumn] | @tsv' findings.json
             exit 1
