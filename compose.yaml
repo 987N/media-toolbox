@@ -1,0 +1,29 @@
+name: media-toolbox-dev
+services:
+  toolbox:
+    build: .
+    image: media-toolbox:local
+    ports: ["127.0.0.1:8040:8000"]
+    environment:
+      TOOLBOX_PASSWORD: ${TOOLBOX_PASSWORD:?Set a local password}
+      TOOLBOX_LAN_NO_AUTH: "${TOOLBOX_LAN_NO_AUTH:-false}"
+      TOOLBOX_LAN_NETWORKS: "${TOOLBOX_LAN_NETWORKS:-}"
+      TOOLBOX_LAN_HOSTS: "${TOOLBOX_LAN_HOSTS:-}"
+      QB_URL: "${QB_URL:-}"
+      QB_MEDIA_ROOT: "${QB_MEDIA_ROOT:-}"
+      QB_PATH_MAP: "${QB_PATH_MAP:-}"
+      NAS_PATH_MAP: "${NAS_PATH_MAP:-}"
+      REMOVAL_ENABLED: "${REMOVAL_ENABLED:-false}"
+      YTDLP_ALLOW_UPDATE: "${YTDLP_ALLOW_UPDATE:-0}"
+    volumes:
+      - state:/data
+      - manual:/downloads
+      - telegram:/download
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+volumes:
+  state:
+  manual:
+  telegram:

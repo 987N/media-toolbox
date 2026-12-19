@@ -1,0 +1,3 @@
+#!/bin/sh
+export PYTHONPATH="${DATA_DIR:-/data}/tools/current"
+exec python -m yt_dlp "$@"
